@@ -6,9 +6,10 @@ export default defineConfig({
   plugins: [vue()],
   build: {
     lib: {
-      entry: resolve(__dirname, 'lib/index.js'),
+      entry: resolve(import.meta.dirname, 'lib/index.js'),
       name: 'VueMdPlayer',
       fileName: 'vue-md-player',
+      cssFileName: 'style', // keeps the old dist/style.css path that consumers import
       formats: ['es', 'cjs', 'umd', 'iife']
     },
     rollupOptions: {

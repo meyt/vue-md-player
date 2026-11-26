@@ -46,7 +46,7 @@
         :loading="isInProgress"
       />
       <div class="layout">
-        <button class="player-btn" @click="unmuteAndTogglePlay()">
+        <button type="button" class="player-btn" @click="unmuteAndTogglePlay()">
           <icon v-if="playing" :value="pauseIcon"/>
           <icon v-else-if="ended" :value="replayIcon"/>
           <icon v-else :value="playIcon"/>
@@ -57,11 +57,11 @@
           <span>&nbsp;/&nbsp;</span>
           <span v-text="durationTime" />
         </div>
-        <button class="player-btn" @click="toggleMute()">
+        <button type="button" class="player-btn" @click="toggleMute()">
           <icon v-if="_muted" :value="volumeOffIcon"/>
           <icon v-else :value="volumeOnIcon"/>
         </button>
-        <button class="player-btn" @click="toggleFullScreen()">
+        <button type="button" class="player-btn" @click="toggleFullScreen()">
           <icon v-if="fullscreen" :value="fullscreenExitIcon"/>
           <icon fullscreen-icon v-else :value="fullscreenIcon"/>
         </button>
@@ -200,7 +200,7 @@ export default {
     document.addEventListener('fullscreenchange', this.onFullscreenChange)
     document.addEventListener('webkitfullscreenchange', this.onFullscreenChange)
   },
-  beforeDestroy () {
+  beforeUnmount () {
     document.removeEventListener('fullscreenchange', this.onFullscreenChange)
     document.removeEventListener('webkitfullscreenchange', this.onFullscreenChange)
     window.removeEventListener('resize', this.onWindowResize)

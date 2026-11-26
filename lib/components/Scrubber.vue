@@ -90,7 +90,7 @@ export default {
     // Note: click event can stop propagate but mouseup cant
     window.addEventListener('click', this.dragEnd, { capture: true })
   },
-  beforeDestroy () {
+  beforeUnmount () {
     // Remove triggers
     window.removeEventListener('touchstart', this.dragStart, false)
     window.removeEventListener('touchend', this.dragEnd, false)

@@ -7,23 +7,23 @@ on:
 
 jobs:
   deploy:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v2
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 14
+          node-version: 22
           registry-url: https://registry.npmjs.org/
 
-      - run: npm install
+      - run: npm ci
 
       - run: npm run build
-      - run: npm run build-demo
+      - run: npm run build-storybook
 
       - uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./demo-dist
+          publish_dir: ./storybook-static
 
       - uses: JS-DevTools/npm-publish@v1
         with:

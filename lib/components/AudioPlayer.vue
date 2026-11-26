@@ -24,7 +24,7 @@
         :loading="isInProgress"
       />
       <div class="layout">
-        <button class="player-btn" icon large @click="unmuteAndTogglePlay()">
+        <button type="button" class="player-btn" icon large @click="unmuteAndTogglePlay()">
           <icon v-if="playing" :value="pauseIcon" />
           <icon v-else-if="ended" :value="replayIcon"/>
           <icon v-else :value="playIcon" />
