@@ -32,6 +32,21 @@
       opacity: 1;
     }
   }
+  // One line: play/pause, the scrubber (taking the free space), then the time
+  &.compact {
+    min-height: 40px;
+    .control-bar {
+      height: 40px;
+      padding: 0;
+    }
+    .scrubber {
+      margin-top: -8px;
+      flex-grow: 1;
+    }
+    .times {
+      flex-grow: 0;
+    }
+  }
   .times {
     font-size: 13px;
     font-weight: 400;

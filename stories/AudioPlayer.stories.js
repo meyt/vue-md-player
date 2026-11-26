@@ -11,3 +11,7 @@ export default {
 export const Basic = {}
 
 export const Light = { args: { light: true } }
+
+export const Compact = { args: { compact: true } }
+
+export const CompactLight = { args: { compact: true, light: true } }

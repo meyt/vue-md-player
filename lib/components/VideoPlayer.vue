@@ -39,6 +39,7 @@
     <!-- Control Bar -->
     <div :class="{'control-bar': true, 'visible': controlbar || paused}" @click.stop>
       <scrubber
+        v-if="!compact"
         :value="current"
         :min="0"
         :max="duration"
@@ -51,7 +52,15 @@
           <icon v-else-if="ended" :value="replayIcon"/>
           <icon v-else :value="playIcon"/>
         </button>
-        <div class="spacer" />
+        <div v-if="!compact" class="spacer" />
+        <scrubber
+          v-if="compact"
+          :value="current"
+          :min="0"
+          :max="duration"
+          @input="seek"
+          :loading="isInProgress"
+        />
         <div class="flex times">
           <span v-text="currentTime" />
           <span>&nbsp;/&nbsp;</span>
@@ -96,6 +105,10 @@ export default {
       default: false
     },
     contain: {
+      type: Boolean,
+      default: false
+    },
+    compact: {
       type: Boolean,
       default: false
     },
@@ -161,6 +174,7 @@ export default {
         'vuemdplayer video': true,
         'fullscreen': this.fullscreen,
         'contain': this.fullscreen || this.contain,
+        'compact': this.compact,
         'has-poster': !!this.poster,
         'first-play': !!this.firstPlay
       }

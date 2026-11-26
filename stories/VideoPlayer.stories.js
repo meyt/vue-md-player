@@ -50,3 +50,5 @@ export const OverlayContainedVertical = {
   args: { contain: true },
   parameters: { size: { width: '250px', height: '300px' } },
 }
+
+export const Compact = { args: { compact: true } }

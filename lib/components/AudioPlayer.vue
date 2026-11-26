@@ -17,6 +17,7 @@
     <!-- Control Bar-->
     <div class="control-bar visible">
       <scrubber
+        v-if="!compact"
         :value="current"
         :min="0"
         :max="duration"
@@ -29,7 +30,15 @@
           <icon v-else-if="ended" :value="replayIcon"/>
           <icon v-else :value="playIcon" />
         </button>
-        <div class="spacer" />
+        <div v-if="!compact" class="spacer" />
+        <scrubber
+          v-if="compact"
+          :value="current"
+          :min="0"
+          :max="duration"
+          @input="seek"
+          :loading="isInProgress"
+        />
         <div class="flex times">
           <span v-text="currentTime"/>
           <span>&nbsp;/&nbsp;</span>
@@ -57,6 +66,10 @@ export default {
   },
   props: {
     light: {
+      type: Boolean,
+      default: false
+    },
+    compact: {
       type: Boolean,
       default: false
     },
@@ -96,7 +109,8 @@ export default {
     classes () {
       return {
         'vuemdplayer audio': true,
-        'light': this.light
+        'light': this.light,
+        'compact': this.compact
       }
     }
   }
