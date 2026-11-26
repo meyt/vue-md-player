@@ -5,6 +5,10 @@ on:
     branches:
     - master
 
+permissions:
+  contents: write # gh-pages push
+  id-token: write # npm trusted publishing (OIDC)
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -25,6 +29,12 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./storybook-static
 
-      - uses: JS-DevTools/npm-publish@v1
-        with:
-          token: ${{ secrets.NPM_TOKEN }}
+      # Trusted publishing needs npm >= 11.5.1 (Node 22 ships npm 10). No token: npm trades the job's OIDC identity for a publish right.
+      - run: npm install -g npm@latest
+      - name: Publish to npm when the version is new
+        run: |
+          if [ "$(npm view vue-md-player version)" = "$(node -p "require('./package.json').version")" ]; then
+            echo "Already published, skipping."
+          else
+            npm publish
+          fi
